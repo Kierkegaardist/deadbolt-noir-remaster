@@ -1,0 +1,25 @@
+<<<
+if (trail)
+{
+    draw_set_alpha(1);
+    draw_line_colour(x, y, xprevious, yprevious, c_yellow, c_white);
+}
+===
+if (trail)
+{
+    if (global.gfx_on && global.gfx_vfx)
+    {
+        draw_set_blend_mode(bm_add);
+        draw_set_alpha(0.45);
+        draw_line_width_colour(x, y, xprevious, yprevious, 3.2, make_color_rgb(255, 165, 55), make_color_rgb(255, 225, 145));
+        draw_set_alpha(1);
+        draw_line_width_colour(x, y, xprevious, yprevious, 1.3, make_color_rgb(255, 235, 160), c_white);
+        draw_set_blend_mode(bm_normal);
+    }
+    else
+    {
+        draw_set_alpha(1);
+        draw_line_colour(x, y, xprevious, yprevious, c_yellow, c_white);
+    }
+}
+>>>

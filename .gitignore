@@ -1,0 +1,7 @@
+vanilla/
+build/
+dist/
+*.win
+*.bak
+*.log
+__pycache__/

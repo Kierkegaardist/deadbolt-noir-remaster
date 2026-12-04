@@ -1,0 +1,23 @@
+<<<
+if (!global.no_flash && tlight)
+{
+    with (instance_create(tx, ty, oLightDynamicAdd))
+    {
+        life_limit = 2;
+        image_blend = make_color_rgb(223, 185, 106);
+        image_alpha = 0.2;
+    }
+}
+===
+if (!global.no_flash && tlight)
+{
+    with (instance_create(tx, ty, oLightDynamicAdd))
+    {
+        life_limit = 2;
+        image_blend = make_color_rgb(223, 185, 106);
+        image_alpha = 0.2;
+    }
+    if (global.gfx_on && global.gfx_vfx)
+        gfx_fx_muzzle(tx, ty, arm_angle, clamp((global.weapon[ttype, 10] * 0.22) + 0.55, 0.55, 1.45));
+}
+>>>

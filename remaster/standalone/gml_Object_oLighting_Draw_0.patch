@@ -1,0 +1,59 @@
+<<<
+surface_set_target(surf);
+draw_clear_alpha(c_dkgray, 1);
+draw_set_blend_mode(bm_add);
+===
+surface_set_target(surf);
+if (global.gfx_on)
+{
+    var tamb_c = make_color_rgb(56, 60, 74);
+    if (room == rm_apt)
+        tamb_c = make_color_rgb(66, 62, 72);
+    else if (room == global.mission_room)
+    {
+        var trs0 = string_lower(global.current_room_string);
+        if (global.background_type == 3 || string_pos("lv3_", trs0) == 1)
+            tamb_c = make_color_rgb(48, 66, 74);
+        else if (string_pos("lv2_", trs0) == 1)
+            tamb_c = make_color_rgb(66, 50, 72);
+        else if (global.background_type == 4)
+            tamb_c = make_color_rgb(76, 78, 92);
+    }
+    if (!global.power_on)
+        tamb_c = merge_colour(tamb_c, make_color_rgb(24, 30, 46), 0.55);
+    if (global.gfx_flash_l > 0.05)
+        tamb_c = merge_colour(tamb_c, make_color_rgb(155, 178, 210), clamp(global.gfx_flash_l * 0.45, 0, 0.5));
+    draw_clear_alpha(tamb_c, 1);
+    global.gfx_gi_amb = tamb_c;
+}
+else
+{
+    draw_clear_alpha(c_dkgray, 1);
+    global.gfx_gi_amb = c_dkgray;
+}
+draw_set_blend_mode(bm_add);
+if (global.gfx_on && global.gfx_vol > 0.02 && instance_exists(oGfxEnv))
+{
+    var tl_env = instance_find(oGfxEnv, 0);
+    var tlvx = view_xview[0];
+    var tlvy = view_yview[0];
+    for (var tli = 0; tli < tl_env.lamp_n; tli++)
+    {
+        var tlx = tl_env.lamp_x[tli] - tlvx;
+        var tly = tl_env.lamp_y[tli] - tlvy;
+        var tlr = 96 + (28 * (tl_env.lamp_kind[tli] == 1));
+        draw_set_alpha(0.14 * tl_env.lamp_br[tli] * clamp(global.gfx_vol, 0, 1.3));
+        draw_circle_colour(tlx, tly, tlr, tl_env.lamp_col[tli], c_black, false);
+    }
+    // Dynamic gunfire & explosion bounce lights inside vanilla shadow map!
+    if (global.gfx_vfx)
+        for (var tpi = 0; tpi < global.gfx_pl_max; tpi++)
+            if (global.gfx_pl_t[tpi] > 0)
+            {
+                var tpf0 = global.gfx_pl_t[tpi] / max(1, global.gfx_pl_tm[tpi]);
+                draw_set_alpha(0.65 * tpf0);
+                draw_circle_colour(global.gfx_pl_x[tpi] - tlvx, global.gfx_pl_y[tpi] - tlvy, global.gfx_pl_r[tpi] * 1.45, global.gfx_pl_c[tpi], c_black, false);
+            }
+    draw_set_alpha(1);
+}
+>>>

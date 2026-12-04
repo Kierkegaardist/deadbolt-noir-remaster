@@ -1,0 +1,6 @@
+# DEADBOLT: Noir Remaster standalone graphics objects 
+# One per line: name sprite parent depth
+oGfxPost sEfFirefly - -100001
+oGfxEnv sEfFirefly - 900
+oGfxMid sEfFirefly - 9
+oGfxEnvFx sEfFirefly - -9995
